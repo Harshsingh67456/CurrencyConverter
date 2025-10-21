@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Currency Converter 💱</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    h2 {
+      color: #00ffae;
+      margin-bottom: 15px;
+    }
+    input, select {
+      width: 80%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 16px;
+    }
+    .btn {
+      margin-top: 20px;
+      background: #00ffae;
+      color: #0f2027;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #00e699;
+    }
+
+    /* Floating money animation */
+    .money {
+      position: fixed;
+      top: -50px;
+      font-size: 30px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    // 💸 Create floating money signs
+    for(let i=0; i<20; i++){
+      let div = document.createElement('div');
+      div.className = 'money';
+      div.style.left = Math.random()*100 + '%';
+      div.style.animationDuration = (5 + Math.random()*5) + 's';
+      div.style.animationDelay = (Math.random()*5) + 's';
+      div.innerText = Math.random() > 0.5 ? '$' : '💸';
+      document.body.appendChild(div);
+    }
+  </script>
+
+  <div class="card">
+    <h2>Currency Converter 💱</h2>
+    <form action="convert" method="POST">
+      <input type="number" name="amount" placeholder="Enter amount (INR)" required step="0.01"><br>
+      <select name="currency">
+        <option value="USD">USD - Dollar</option>
+        <option value="EUR">EUR - Euro</option>
+        <option value="JPY">JPY - Yen</option>
+      </select><br>
+      <button type="submit" class="btn">Convert</button>
+    </form>
+  </div>
+
+</body>
+</html>
+
